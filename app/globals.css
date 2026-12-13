@@ -1,0 +1,8 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@layer components{
+ .card{@apply rounded-lg border border-neutral-200 dark:border-neutral-800 p-4 hover:bg-neutral-50 dark:hover:bg-neutral-900}
+ .inp{@apply w-full rounded-md border border-neutral-300 dark:border-neutral-700 bg-transparent px-3 py-2 text-sm}
+ .btn{@apply rounded-md border border-neutral-300 dark:border-neutral-700 px-3 py-1.5 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800}
+ .tag{@apply inline-block rounded bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 text-xs}
+}
+body{@apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 antialiased}

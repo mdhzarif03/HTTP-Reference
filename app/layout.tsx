@@ -1,0 +1,3 @@
+import './globals.css';import type {Metadata} from 'next';import {Shell} from '@/lib/ui';
+export const metadata:Metadata={title:{default:'HTTP Reference',template:'%s · HTTP Reference'},description:'Searchable reference for HTTP status codes, methods, headers and MIME types, with in-browser developer tools.',manifest:'/manifest.webmanifest',icons:{icon:'/icon.svg'}};
+export default function L({children}:{children:React.ReactNode}){return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:"try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}"}}/></head><body><Shell>{children}</Shell></body></html>}
