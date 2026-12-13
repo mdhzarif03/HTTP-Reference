@@ -8,3 +8,6 @@ Upload `out/` to any static host (Vercel, Netlify, Cloudflare Pages, GitHub Page
 Offline: a service worker (`public/sw.js`) caches visited pages and assets.
 ## Adding content
 Append entries to the arrays in `lib/data.ts`; pages, search and sitemap pick them up automatically. Cite RFC section numbers only after verifying them.
+## Organising & speed
+- Sidebar is a collapsible tree (state remembered) with its own filter; star pages to pin Favorites, and the last pages you viewed appear under Recent (all stored locally).
+- The search index loads lazily (prefetched after first paint), so first load stays small. Pages are pre-rendered; a service worker serves repeat visits from cache.

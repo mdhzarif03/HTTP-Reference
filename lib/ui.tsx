@@ -2,43 +2,14 @@
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {useEffect,useMemo,useRef,useState,ReactNode} from 'react';
-import {Search,Sun,Moon,Menu,Copy,Check,Home} from 'lucide-react';
-import {ALL,SECTIONS,TOOLS,Item,STATUS} from './data';
-const NAV=[['/','Overview'],...Object.entries(SECTIONS).map(([k,v])=>['/'+k,v.title]),['/tools/url-parser','Developer Tools']];
+import {Copy,Check} from 'lucide-react';
+import {Item,STATUS} from './data';
 export function Copier({text}:{text:string}){const[ok,s]=useState(false);
 return <button className="btn flex items-center gap-1" aria-label="Copy" onClick={()=>{navigator.clipboard.writeText(text);s(true);setTimeout(()=>s(false),1200)}}>{ok?<Check size={14}/>:<Copy size={14}/>}{ok?'Copied':'Copy'}</button>}
 export function Code({text}:{text:string}){return <div className="relative my-3"><pre className="overflow-x-auto rounded-md bg-neutral-100 dark:bg-neutral-900 p-3 pr-24 text-sm font-mono">{text}</pre><div className="absolute right-2 top-2"><Copier text={text}/></div></div>}
-const hl=(t:string,q:string)=>{const i=q?t.toLowerCase().indexOf(q.toLowerCase()):-1;return i<0?t:<>{t.slice(0,i)}<mark className="bg-yellow-200 dark:bg-yellow-700 dark:text-white">{t.slice(i,i+q.length)}</mark>{t.slice(i+q.length)}</>};
-function score(it:Item,q:string){const t=it.t.toLowerCase();if(t===q)return 100;if(t.startsWith(q)||it.s.startsWith(q))return 80;if(t.includes(q))return 60;
+export const hl=(t:string,q:string)=>{const i=q?t.toLowerCase().indexOf(q.toLowerCase()):-1;return i<0?t:<>{t.slice(0,i)}<mark className="bg-yellow-200 dark:bg-yellow-700 dark:text-white">{t.slice(i,i+q.length)}</mark>{t.slice(i+q.length)}</>};
+export function score(it:Item,q:string){const t=it.t.toLowerCase();if(t===q)return 100;if(t.startsWith(q)||it.s.startsWith(q))return 80;if(t.includes(q))return 60;
 return (it.p.map(x=>x[1]).join(' ')+' '+it.d).toLowerCase().includes(q)?20:0}
-function SearchModal({onClose}:{onClose:()=>void}){const[q,setQ]=useState('');const[i,setI]=useState(0);const r=useRouter();
-const[rec,setRec]=useState<string[]>([]);useEffect(()=>{try{setRec(JSON.parse(localStorage.getItem('recent')||'[]'))}catch{}},[]);
-const res=useMemo(()=>{const x=q.trim().toLowerCase();return x?ALL.map(it=>({it,s:score(it,x)})).filter(a=>a.s).sort((a,b)=>b.s-a.s).slice(0,20).map(a=>a.it):ALL.filter(a=>rec.includes(a.href))},[q,rec]);
-const go=(it:Item)=>{try{localStorage.setItem('recent',JSON.stringify([it.href,...rec.filter(x=>x!==it.href)].slice(0,5)))}catch{};onClose();r.push(it.href)};
-return <div role="dialog" aria-modal="true" aria-label="Search" className="fixed inset-0 z-50 bg-black/50 flex items-start justify-center pt-24 px-4" onClick={onClose}>
-<div className="w-full max-w-xl rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 p-3" onClick={e=>e.stopPropagation()}>
-<input autoFocus className="inp" placeholder="Search codes, headers, MIME types, keywords…" value={q} onChange={e=>{setQ(e.target.value);setI(0)}}
-onKeyDown={e=>{if(e.key==='Escape')onClose();if(e.key==='ArrowDown'){e.preventDefault();setI(Math.min(i+1,res.length-1))}if(e.key==='ArrowUp'){e.preventDefault();setI(Math.max(i-1,0))}if(e.key==='Enter'&&res[i])go(res[i])}}/>
-<div className="mt-2 max-h-96 overflow-y-auto">{!q&&res.length>0&&<p className="px-2 py-1 text-xs text-neutral-500">Recent</p>}
-{q&&!res.length&&<p className="p-3 text-sm text-neutral-500">No results for “{q}”. Try a status code like 404 or a header like ETag.</p>}
-{res.map((it,n)=><button key={it.href} onMouseEnter={()=>setI(n)} onClick={()=>go(it)} className={`flex w-full items-center justify-between rounded px-2 py-2 text-left text-sm ${n===i?'bg-neutral-100 dark:bg-neutral-800':''}`}><span>{hl(it.t,q)}</span><span className="tag">{it.c}</span></button>)}</div></div></div>}
-export function Shell({children}:{children:ReactNode}){const[open,setOpen]=useState(false);const[nav,setNav]=useState(false);const[dark,setDark]=useState(false);
-useEffect(()=>{setDark(document.documentElement.classList.contains('dark'));if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})},[]);
-useEffect(()=>{const f=(e:KeyboardEvent)=>{const el=e.target as HTMLElement;const typing=['INPUT','TEXTAREA','SELECT'].includes(el.tagName);
-if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setOpen(true)}else if(e.key==='/'&&!typing){e.preventDefault();setOpen(true)}else if(e.key==='Escape')setOpen(false)};
-addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[]);
-const toggle=()=>{const d=!dark;setDark(d);document.documentElement.classList.toggle('dark',d);try{localStorage.setItem('theme',d?'dark':'light')}catch{}};
-return <div className="min-h-screen"><header className="sticky top-0 z-40 flex items-center gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-950/90 px-4 py-2 backdrop-blur">
-<button className="md:hidden btn" aria-label="Menu" onClick={()=>setNav(!nav)}><Menu size={16}/></button>
-<Link href="/" className="font-semibold">HTTP Reference</Link>
-<button onClick={()=>setOpen(true)} className="ml-auto flex w-full max-w-xs items-center gap-2 rounded-md border border-neutral-300 dark:border-neutral-700 px-3 py-1.5 text-sm text-neutral-500"><Search size={14}/>Search<kbd className="ml-auto text-xs">Ctrl K</kbd></button>
-<button className="btn" aria-label="Toggle theme" onClick={toggle}>{dark?<Sun size={16}/>:<Moon size={16}/>}</button></header>
-<div className="mx-auto flex max-w-6xl">
-<nav aria-label="Primary" className={`${nav?'block':'hidden'} md:block fixed md:sticky top-[49px] z-30 h-[calc(100vh-49px)] w-56 shrink-0 overflow-y-auto border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-3`} onClick={()=>setNav(false)}>
-{NAV.map(([h,l])=><Link key={h} href={h} className="block rounded px-2 py-1.5 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800">{l}</Link>)}</nav>
-<main className="min-w-0 flex-1 p-6 md:p-8">{children}</main></div>
-{open&&<SearchModal onClose={()=>setOpen(false)}/>}</div>}
-export function SearchButton(){return <button className="btn" onClick={()=>dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true}))}>Open search</button>}
 export function ListView({items,cats}:{items:Item[];cats:string[]}){const[q,s]=useState('');const[c,sc]=useState('');const[desc,sd]=useState(false);
 const v=items.filter(i=>(!c||i.c===c)&&(!q||score(i,q.toLowerCase()))).sort((a,b)=>a.t.localeCompare(b.t,undefined,{numeric:true})*(desc?-1:1));
 return <div><div className="mb-4 flex flex-wrap gap-2"><input className="inp max-w-xs" placeholder="Filter…" aria-label="Filter" value={q} onChange={e=>s(e.target.value)}/>
