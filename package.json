@@ -1,4 +1,50 @@
-{"name":"http-reference","version":"0.1.0","private":true,
-"scripts":{"dev":"next dev","build":"next build","start":"npx serve out"},
-"dependencies":{"lucide-react":"^0.451.0","next":"14.2.15","react":"18.3.1","react-dom":"18.3.1"},
-"devDependencies":{"@types/node":"^20","@types/react":"^18","@types/react-dom":"^18","autoprefixer":"^10.4.20","postcss":"^8.4.47","tailwindcss":"^3.4.13","typescript":"^5"}}
+{
+  "name": "http-reference",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.451.0",
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5"
+  },
+  "description": "Searchable, offline-capable reference for HTTP status codes, methods, headers and MIME types, with in-browser developer tools.",
+  "license": "MIT",
+  "author": "Muhammad Hasan Zarif",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/http-reference.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OWNER/http-reference/issues"
+  },
+  "homepage": "https://github.com/OWNER/http-reference#readme",
+  "keywords": [
+    "http",
+    "status-codes",
+    "headers",
+    "mime-types",
+    "cors",
+    "developer-tools",
+    "reference",
+    "nextjs"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  }
+}

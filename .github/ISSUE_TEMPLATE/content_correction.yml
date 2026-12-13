@@ -1,0 +1,16 @@
+name: Content correction
+description: Inaccurate, outdated or missing documentation
+labels: [content]
+body:
+  - type: input
+    id: page
+    attributes: {label: Page or entry (URL), placeholder: /status-codes/404}
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes: {label: What is wrong or missing?}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Authoritative source, description: RFC section, IANA registry or WHATWG link.}
+    validations: {required: true}
